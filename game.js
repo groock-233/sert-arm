@@ -1,132 +1,156 @@
-// Configuração das 8 rodadas (cada rodada aumenta a velocidade e a meta)
+// Configuração dos 8 clientes (com avatar, balão de fala e itens do pedido)
 const RODADAS = [
   {
     numero: 1,
-    titulo: "Cliente 1: Pedido Simples",
-    metaItens: 3,
-    velocidadeQueda: 2.1,
-    intervaloSpawn: 1450,
-    valorPorItem: 3,
-    resumoRegra: "Em português, usamos 'hambúrguer' (com acento) e 'água' em vez de 'burger' ou 'water'.",
-    itens: [
-      { texto: "Hambúrguer", emoji: "🍔", correta: true, dica: "Certo! 'Hambúrguer' é a forma correta em português." },
-      { texto: "Água", emoji: "💧", correta: true, dica: "Certo! Usamos 'água' em bom português." },
-      { texto: "Queijo", emoji: "🧀", correta: true, dica: "Certo! 'Queijo' está perfeito." },
-      { texto: "Burger", emoji: "🍔", correta: false, dica: "Ops! Evite o inglês 'burger'; prefira 'hambúrguer'." },
-      { texto: "Water", emoji: "💧", correta: false, dica: "Ops! 'Water' é inglês; use 'água'." }
-    ]
+    avatar: "🧑",
+    nomeCliente: "Lucas",
+    falaCliente: "Oi! Quero um hambúrguer com queijo, por favor!",
+    itensPedido: [
+      { texto: "Hambúrguer", emoji: "🍔" },
+      { texto: "Queijo", emoji: "🧀" }
+    ],
+    distratores: [
+      { texto: "Burger", emoji: "🍔", motivo: "Evite o inglês 'burger'; o certo em português é 'hambúrguer'!" },
+      { texto: "Água", emoji: "💧", motivo: "O Lucas não pediu água neste pedido!" }
+    ],
+    velocidadeQueda: 2.0,
+    intervaloSpawn: 1400,
+    valorPedido: 10,
+    resumoRegra: "Você atendeu o Lucas usando 'hambúrguer' (com acento e em bom português) e entregou os itens exatos do pedido!"
   },
   {
     numero: 2,
-    titulo: "Cliente 2: Acompanhamentos",
-    metaItens: 4,
-    velocidadeQueda: 2.4,
-    intervaloSpawn: 1350,
-    valorPorItem: 3,
-    resumoRegra: "Substituir 'french fries' por 'batata frita' e 'juice' por 'suco' deixa o atendimento claro.",
-    itens: [
-      { texto: "Batata Frita", emoji: "🍟", correta: true, dica: "Muito bem! 'Batata frita' em vez de 'french fries'." },
-      { texto: "Suco Natural", emoji: "🧃", correta: true, dica: "Isso aí! 'Suco natural' em português." },
-      { texto: "Salada", emoji: "🥗", correta: true, dica: "Ótimo! 'Salada' está certinho." },
-      { texto: "French Fries", emoji: "🍟", correta: false, dica: "Erro! 'French fries' é inglês para batata frita." },
-      { texto: "Juice", emoji: "🧃", correta: false, dica: "Erro! Use 'suco' em vez de 'juice'." }
-    ]
+    avatar: "👩",
+    nomeCliente: "Mariana",
+    falaCliente: "Hello! Eu quero uma water e batata frita!",
+    itensPedido: [
+      { texto: "Água", emoji: "💧" },
+      { texto: "Batata Frita", emoji: "🍟" }
+    ],
+    distratores: [
+      { texto: "Water", emoji: "💧", motivo: "'Water' é inglês! No atendimento em português usamos 'água'." },
+      { texto: "French Fries", emoji: "🍟", motivo: "'French fries' é inglês; em português dizemos 'batata frita'." }
+    ],
+    velocidadeQueda: 2.3,
+    intervaloSpawn: 1320,
+    valorPedido: 12,
+    resumoRegra: "Muito bem! Você entendeu 'water' (água) e serviu o pedido completo em português."
   },
   {
     numero: 3,
-    titulo: "Cliente 3: Sanduíche de Frango",
-    metaItens: 4,
-    velocidadeQueda: 2.7,
-    intervaloSpawn: 1250,
-    valorPorItem: 4,
-    resumoRegra: "A palavra 'sanduíche' já existe na língua portuguesa; não precisamos escrever 'sandwich'.",
-    itens: [
-      { texto: "Sanduíche", emoji: "🥪", correta: true, dica: "Perfeito! 'Sanduíche' com acento agudo no 'i'." },
-      { texto: "Frango", emoji: "🍗", correta: true, dica: "Certo! 'Frango' em vez de 'chicken'." },
-      { texto: "Refrigerante", emoji: "🥤", correta: true, dica: "Boa! 'Refrigerante' está correto." },
-      { texto: "Chicken", emoji: "🍗", correta: false, dica: "Ops! 'Chicken' significa frango em inglês." },
-      { texto: "Sandwich", emoji: "🥪", correta: false, dica: "Ops! Em português escrevemos 'sanduíche'." }
-    ]
+    avatar: "🧔",
+    nomeCliente: "Carlos",
+    falaCliente: "Bom dia! Me vê um chicken sandwich e um suco natural!",
+    itensPedido: [
+      { texto: "Sanduíche", emoji: "🥪" },
+      { texto: "Frango", emoji: "🍗" },
+      { texto: "Suco Natural", emoji: "🧃" }
+    ],
+    distratores: [
+      { texto: "Chicken", emoji: "🍗", motivo: "'Chicken' significa frango em inglês. Use o termo em português!" },
+      { texto: "Sandwich", emoji: "🥪", motivo: "Em português escrevemos 'sanduíche', com acento no 'i'." }
+    ],
+    velocidadeQueda: 2.6,
+    intervaloSpawn: 1240,
+    valorPedido: 15,
+    resumoRegra: "Excelente atendimento! Você traduziu 'chicken sandwich' para sanduíche de frango."
   },
   {
     numero: 4,
-    titulo: "Cliente 4: Atenção à Ortografia",
-    metaItens: 5,
-    velocidadeQueda: 3.0,
-    intervaloSpawn: 1180,
-    valorPorItem: 4,
-    resumoRegra: "Além de evitar estrangeirismos, fique atento aos acentos: 'hambúrguer' e 'sanduíche'.",
-    itens: [
-      { texto: "Hambúrguer", emoji: "🍔", correta: true, dica: "Acertou! Com acento no 'ú'." },
-      { texto: "Sanduíche", emoji: "🥪", correta: true, dica: "Acertou! Com acento no 'í'." },
-      { texto: "Vitamina", emoji: "🍨", correta: true, dica: "Certo! Boa alternativa para 'milkshake'." },
-      { texto: "Hamburguer", emoji: "🍔", correta: false, dica: "Faltou o acento! O certo é 'hambúrguer'." },
-      { texto: "Milkshake", emoji: "🍨", correta: false, dica: "Estrangeirismo! Prefira 'vitamina' ou 'batido'." }
-    ]
+    avatar: "👩‍🎓",
+    nomeCliente: "Beatriz",
+    falaCliente: "Oi! Quero um hambúrguer com salada e refrigerante!",
+    itensPedido: [
+      { texto: "Hambúrguer", emoji: "🍔" },
+      { texto: "Salada", emoji: "🥗" },
+      { texto: "Refrigerante", emoji: "🥤" }
+    ],
+    distratores: [
+      { texto: "Hamburguer", emoji: "🍔", motivo: "Faltou o acento! O certo na norma padrão é 'hambúrguer'." },
+      { texto: "Soda", emoji: "🥤", motivo: "Evite o estrangeirismo 'soda'; prefira 'refrigerante'." }
+    ],
+    velocidadeQueda: 2.9,
+    intervaloSpawn: 1160,
+    valorPedido: 18,
+    resumoRegra: "Ótimo! Além de evitar inglês, você acertou a acentuação de 'hambúrguer'."
   },
   {
     numero: 5,
-    titulo: "Cliente 5: Atendimento Educado",
-    metaItens: 5,
-    velocidadeQueda: 3.3,
-    intervaloSpawn: 1100,
-    valorPorItem: 4,
-    resumoRegra: "Cumprimentos como 'Bom dia' e 'Por favor' valorizam a comunicação cordial em português.",
-    itens: [
-      { texto: "Bom dia!", emoji: "☀️", correta: true, dica: "Ótimo! Cumprimento educado em português." },
-      { texto: "Por favor", emoji: "🤝", correta: true, dica: "Isso! Gentileza na norma padrão." },
-      { texto: "Obrigado!", emoji: "😊", correta: true, dica: "Perfeito! Boa educação no balcão." },
-      { texto: "Good morning", emoji: "☀️", correta: false, dica: "Inglês! Use 'Bom dia!' no atendimento." },
-      { texto: "Please", emoji: "🤝", correta: false, dica: "Inglês! Em português dizemos 'por favor'." }
-    ]
+    avatar: "👨‍💼",
+    nomeCliente: "Sr. Roberto",
+    falaCliente: "Hi! I want a burger with bacon and cheese, please!",
+    itensPedido: [
+      { texto: "Hambúrguer", emoji: "🍔" },
+      { texto: "Bacon", emoji: "🥓" },
+      { texto: "Queijo", emoji: "🧀" }
+    ],
+    distratores: [
+      { texto: "Cheese", emoji: "🧀", motivo: "'Cheese' é queijo em inglês. Pegue a placa em português!" },
+      { texto: "Burger", emoji: "🍔", motivo: "Prefira 'hambúrguer' em português no seu restaurante." }
+    ],
+    velocidadeQueda: 3.2,
+    intervaloSpawn: 1080,
+    valorPedido: 22,
+    resumoRegra: "Mesmo com o cliente falando tudo em inglês, você preparou o hambúrguer com bacon e queijo em português!"
   },
   {
     numero: 6,
-    titulo: "Cliente 6: Hora do Rush",
-    metaItens: 6,
-    velocidadeQueda: 3.6,
-    intervaloSpawn: 1020,
-    valorPorItem: 5,
-    resumoRegra: "Mesmo na pressa, evitamos expressões como 'fast food' e 'drink' quando temos equivalentes claros.",
-    itens: [
-      { texto: "Lanche Rápido", emoji: "⚡", correta: true, dica: "Boa! Tradução clara para 'fast food'." },
-      { texto: "Bebida Gelada", emoji: "🥤", correta: true, dica: "Certo! Melhor que usar 'drink'." },
-      { texto: "Cardápio", emoji: "📋", correta: true, dica: "Excelente! 'Cardápio' em bom português." },
-      { texto: "Fast Food", emoji: "⚡", correta: false, dica: "Estrangeirismo! Prefira 'lanche rápido'." },
-      { texto: "Drink", emoji: "🥤", correta: false, dica: "Inglês! Use 'bebida' ou 'refresco'." }
-    ]
+    avatar: "🧓",
+    nomeCliente: "Dona Helena",
+    falaCliente: "Olá! Quero uma vitamina gelada, batata frita e salada!",
+    itensPedido: [
+      { texto: "Vitamina", emoji: "🍨" },
+      { texto: "Batata Frita", emoji: "🍟" },
+      { texto: "Salada", emoji: "🥗" }
+    ],
+    distratores: [
+      { texto: "Milkshake", emoji: "🍨", motivo: "Evite 'milkshake'; use 'vitamina' ou 'batido de leite'." },
+      { texto: "French Fries", emoji: "🍟", motivo: "'French fries' é inglês; pegue 'Batata Frita'." }
+    ],
+    velocidadeQueda: 3.5,
+    intervaloSpawn: 1000,
+    valorPedido: 26,
+    resumoRegra: "Atendimento impecável para a Dona Helena, substituindo 'milkshake' por vitamina!"
   },
   {
     numero: 7,
-    titulo: "Cliente 7: Combo Completo",
-    metaItens: 6,
-    velocidadeQueda: 3.9,
-    intervaloSpawn: 950,
-    valorPorItem: 5,
-    resumoRegra: "Palavras como 'entrega' e 'desconto' substituem perfeitamente 'delivery' e 'sale'.",
-    itens: [
-      { texto: "Entrega", emoji: "🛵", correta: true, dica: "Muito bem! 'Entrega' em vez de 'delivery'." },
-      { texto: "Desconto", emoji: "🏷️", correta: true, dica: "Certo! 'Desconto' em vez de 'sale'." },
-      { texto: "Sobremesa", emoji: "🍮", correta: true, dica: "Delícia! Palavra correta em português." },
-      { texto: "Delivery", emoji: "🛵", correta: false, dica: "Estrangeirismo! Use 'entrega' em português." },
-      { texto: "Dessert", emoji: "🍮", correta: false, dica: "Inglês! O certo é 'sobremesa'." }
-    ]
+    avatar: "👩‍🔬",
+    nomeCliente: "Dra. Sofia",
+    falaCliente: "Good afternoon! Quero chicken, french fries e natural juice!",
+    itensPedido: [
+      { texto: "Frango", emoji: "🍗" },
+      { texto: "Batata Frita", emoji: "🍟" },
+      { texto: "Suco Natural", emoji: "🧃" }
+    ],
+    distratores: [
+      { texto: "Juice", emoji: "🧃", motivo: "'Juice' é suco em inglês. Pegue 'Suco Natural'!" },
+      { texto: "Chicken", emoji: "🍗", motivo: "'Chicken' é frango em inglês. Pegue 'Frango'!" }
+    ],
+    velocidadeQueda: 3.8,
+    intervaloSpawn: 940,
+    valorPedido: 30,
+    resumoRegra: "Você traduziu todo o pedido da Dra. Sofia: frango, batata frita e suco natural!"
   },
   {
     numero: 8,
-    titulo: "Cliente 8: Desafio Final da Lanchonete",
-    metaItens: 7,
-    velocidadeQueda: 4.2,
+    avatar: "👩‍🚀",
+    nomeCliente: "Comandante Lia",
+    falaCliente: "Super combo: cheese burger, bacon, batata frita e água!",
+    itensPedido: [
+      { texto: "Hambúrguer", emoji: "🍔" },
+      { texto: "Queijo", emoji: "🧀" },
+      { texto: "Bacon", emoji: "🥓" },
+      { texto: "Batata Frita", emoji: "🍟" },
+      { texto: "Água", emoji: "💧" }
+    ],
+    distratores: [
+      { texto: "Cheese Burger", emoji: "🍔", motivo: "Inglês! Pegue 'Hambúrguer' e 'Queijo' em português." },
+      { texto: "Water", emoji: "💧", motivo: "Inglês! Pegue 'Água' em português." }
+    ],
+    velocidadeQueda: 4.1,
     intervaloSpawn: 880,
-    valorPorItem: 6,
-    resumoRegra: "Parabéns! Você mostrou que sabe usar a língua portuguesa com clareza, sem misturas desnecessárias.",
-    itens: [
-      { texto: "Hambúrguer", emoji: "🍔", correta: true, dica: "Perfeito! Ortografia e idioma corretos." },
-      { texto: "Batata Frita", emoji: "🍟", correta: true, dica: "Show! Português claro." },
-      { texto: "Sanduíche", emoji: "🥪", correta: true, dica: "Acentuação impecável!" },
-      { texto: "Cheese Burger", emoji: "🍔", correta: false, dica: "Inglês! Prefira 'hambúrguer com queijo'." },
-      { texto: "Snack", emoji: "🍿", correta: false, dica: "Estrangeirismo! Use 'lanche' ou 'petisco'." }
-    ]
+    valorPedido: 38,
+    resumoRegra: "Parabéns! Você atendeu todos os clientes da lanchonete usando o português com maestria!"
   }
 ];
 
@@ -155,36 +179,33 @@ let vidas = 3;
 let multiplicadorGanhos = 1;
 let velocidadeExtraChef = 0;
 let acertosTotais = 0;
-let acertosNaRodada = 0;
+let itensColetadosPedido = [];
 let jogoRodando = false;
 let tempoInicioMs = Date.now();
 let animacaoId = null;
 let ultimoSpawnMs = 0;
 let passoAnimacaoChef = 0;
+let clienteFeliz = false;
 
-// Respeita preferência de menos animação
 const reduzirAnimacao = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Objeto do personagem Chef
+// Personagem Chef
 const chef = {
   x: canvas.width / 2 - 42,
   y: canvas.height - 86,
   largura: 84,
   altura: 74,
-  velocidadeBase: 6.2,
-  direcao: 0 // -1 esquerda, 0 parado, 1 direita
+  velocidadeBase: 6.4,
+  direcao: 0
 };
 
-// Controles pressionados
 const teclas = {
   esquerda: false,
   direita: false
 };
 
-// Lista de itens caindo na tela
 let itensCaindo = [];
 
-// Comunica altura ao portal
 function avisarTamanhoTela() {
   const altura = document.documentElement.scrollHeight;
   window.parent.postMessage({ type: "vrgame:resize", height: altura }, "*");
@@ -202,8 +223,15 @@ function atualizarPainel() {
   textoDinheiro.textContent = `R$ ${dinheiroTri} Tri`;
   const coracoes = "❤️".repeat(Math.max(0, vidas)) + "🖤".repeat(Math.max(0, 3 - vidas));
   textoVidas.textContent = `${coracoes} • ${multiplicadorGanhos}x`;
-  textoPedidoAtual.textContent = `${rodadaAtual.titulo} (Vale R$ ${rodadaAtual.valorPorItem * multiplicadorGanhos} Tri/item)`;
-  textoProgressoRodada.textContent = `${acertosNaRodada} / ${rodadaAtual.metaItens}`;
+
+  // Mostra na barra quais itens faltam pegar para o cliente
+  const faltam = rodadaAtual.itensPedido
+    .filter((item) => !itensColetadosPedido.includes(item.texto))
+    .map((item) => `${item.emoji} ${item.texto}`)
+    .join(", ");
+
+  textoPedidoAtual.textContent = faltam ? `Falta pegar: ${faltam}` : "Pedido completo! Entregando...";
+  textoProgressoRodada.textContent = `${itensColetadosPedido.length} / ${rodadaAtual.itensPedido.length}`;
 }
 
 function mostrarDicaRapida(mensagem, tipo) {
@@ -211,30 +239,49 @@ function mostrarDicaRapida(mensagem, tipo) {
   faixaDica.className = `faixa-dica ${tipo}`;
 }
 
-// Cria um novo item caindo no topo da cozinha
+// Cria um item caindo (prioriza os itens que ainda faltam no pedido do cliente)
 function criarItemCaindo() {
   const rodada = RODADAS[indiceRodada];
-  const modelo = rodada.itens[Math.floor(Math.random() * rodada.itens.length)];
-  const larguraCaixa = 148;
+  const faltantes = rodada.itensPedido.filter(
+    (item) => !itensColetadosPedido.includes(item.texto)
+  );
+
+  // 65% de chance de cair um item que falta no pedido; 35% de cair um distrator
+  const cairItemCerto = faltantes.length > 0 && Math.random() < 0.65;
+  let escolhido;
+  let ehCerto = false;
+
+  if (cairItemCerto) {
+    escolhido = faltantes[Math.floor(Math.random() * faltantes.length)];
+    ehCerto = true;
+  } else {
+    escolhido = rodada.distratores[Math.floor(Math.random() * rodada.distratores.length)];
+    ehCerto = false;
+  }
+
+  const larguraCaixa = 152;
   const margem = 16;
   const posX = margem + Math.random() * (canvas.width - larguraCaixa - margem * 2);
 
   itensCaindo.push({
     x: posX,
-    y: -52,
+    y: 78, // Cai logo abaixo da área do balcão do cliente
     largura: larguraCaixa,
-    altura: 46,
-    velocidade: rodada.velocidadeQueda + Math.random() * 0.6,
-    texto: modelo.texto,
-    emoji: modelo.emoji,
-    correta: modelo.correta,
-    dica: modelo.dica
+    altura: 44,
+    velocidade: rodada.velocidadeQueda + Math.random() * 0.5,
+    texto: escolhido.texto,
+    emoji: escolhido.emoji,
+    correta: ehCerto,
+    motivo: ehCerto
+      ? `Certo! '${escolhido.texto}' faz parte do pedido em bom português!`
+      : escolhido.motivo
   });
 }
 
-// Desenha o fundo da cozinha (muda conforme tema claro ou escuro)
-function desenharCozinha() {
+// Desenha o fundo da cozinha e o cliente esperando no balcão
+function desenharCozinhaECliente() {
   const escuro = document.documentElement.getAttribute("data-theme") === "dark";
+  const rodada = RODADAS[indiceRodada];
 
   // Parede da cozinha
   ctx.fillStyle = escuro ? "#25211e" : "#fdf6ec";
@@ -245,32 +292,62 @@ function desenharCozinha() {
   ctx.lineWidth = 1;
   for (let x = 0; x < canvas.width; x += 50) {
     ctx.beginPath();
-    ctx.moveTo(x, 0);
+    ctx.moveTo(x, 82);
     ctx.lineTo(x, canvas.height - 22);
     ctx.stroke();
   }
-  for (let y = 0; y < canvas.height - 22; y += 50) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvas.width, y);
-    ctx.stroke();
-  }
 
-  // Prateleira superior
-  ctx.fillStyle = escuro ? "#4a3b31" : "#c98a5b";
-  ctx.fillRect(0, 0, canvas.width, 14);
+  // Área superior: Balcão de Atendimento onde fica o Cliente
+  ctx.fillStyle = escuro ? "#332922" : "#ffe8cc";
+  ctx.fillRect(0, 0, canvas.width, 82);
 
-  // Balcão / Chão da cozinha
+  // Linha divisória do balcão do cliente
+  ctx.fillStyle = "#d96b27";
+  ctx.fillRect(0, 78, canvas.width, 4);
+
+  // Avatar do cliente no canto superior esquerdo
+  ctx.fillStyle = escuro ? "#26221e" : "#ffffff";
+  ctx.beginPath();
+  ctx.arc(46, 40, 28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#d96b27";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.font = "32px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(clienteFeliz ? "😄" : rodada.avatar, 46, 42);
+
+  // Balão de fala do cliente com o pedido
+  ctx.fillStyle = escuro ? "#26221e" : "#ffffff";
+  ctx.strokeStyle = "#d96b27";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(88, 12, canvas.width - 104, 56, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  // Nome do cliente e texto do pedido
+  ctx.fillStyle = "#d96b27";
+  ctx.font = "bold 12px system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(`${rodada.nomeCliente} diz:`, 102, 26);
+
+  ctx.fillStyle = escuro ? "#f5efe8" : "#26221e";
+  ctx.font = "bold 14px system-ui, sans-serif";
+  ctx.fillText(`"${rodada.falaCliente}"`, 102, 48);
+
+  // Chão da cozinha
   ctx.fillStyle = escuro ? "#3b332d" : "#d96b27";
   ctx.fillRect(0, canvas.height - 22, canvas.width, 22);
 }
 
-// Desenha o personagem Chef animado e sua bandeja
+// Desenha o personagem Chef animado e os itens já pegos na bandeja
 function desenharChef() {
   const centroX = chef.x + chef.largura / 2;
   const baseY = chef.y + chef.altura;
 
-  // Animação simples das pernas ao andar
   const deslocamentoPerna =
     !reduzirAnimacao && chef.direcao !== 0 ? Math.sin(passoAnimacaoChef * 0.35) * 6 : 0;
 
@@ -279,7 +356,7 @@ function desenharChef() {
   ctx.fillRect(centroX - 16, baseY - 18 + deslocamentoPerna, 11, 18 - deslocamentoPerna);
   ctx.fillRect(centroX + 5, baseY - 18 - deslocamentoPerna, 11, 18 + deslocamentoPerna);
 
-  // Corpo (dólmã branco de chef)
+  // Corpo (uniforme branco)
   ctx.fillStyle = "#ffffff";
   ctx.strokeStyle = "#cccccc";
   ctx.lineWidth = 2;
@@ -288,7 +365,7 @@ function desenharChef() {
   ctx.fill();
   ctx.stroke();
 
-  // Botões do uniforme
+  // Botões
   ctx.fillStyle = "#d96b27";
   ctx.beginPath();
   ctx.arc(centroX, baseY - 38, 2.5, 0, Math.PI * 2);
@@ -301,7 +378,7 @@ function desenharChef() {
   ctx.arc(centroX, baseY - 58, 13, 0, Math.PI * 2);
   ctx.fill();
 
-  // Olhos (olham para o lado que o chef corre)
+  // Olhos
   const olharX = chef.direcao * 3;
   ctx.fillStyle = "#26221e";
   ctx.beginPath();
@@ -309,7 +386,7 @@ function desenharChef() {
   ctx.arc(centroX + 4 + olharX, baseY - 59, 2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Chapéu de Chef (Toque)
+  // Chapéu de Chef
   ctx.fillStyle = "#ffffff";
   ctx.strokeStyle = "#cccccc";
   ctx.beginPath();
@@ -317,7 +394,7 @@ function desenharChef() {
   ctx.fill();
   ctx.stroke();
 
-  // Bandeja metálica onde caem os ingredientes
+  // Bandeja metálica
   ctx.fillStyle = "#7a869a";
   ctx.strokeStyle = "#3e4756";
   ctx.lineWidth = 2;
@@ -325,14 +402,24 @@ function desenharChef() {
   ctx.roundRect(chef.x, baseY - 52, chef.largura, 10, 5);
   ctx.fill();
   ctx.stroke();
+
+  // Desenha miniaturas dos itens já pegos em cima da bandeja!
+  const rodada = RODADAS[indiceRodada];
+  itensColetadosPedido.forEach((nomeItem, idx) => {
+    const info = rodada.itensPedido.find((i) => i.texto === nomeItem);
+    if (info) {
+      ctx.font = "18px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(info.emoji, chef.x + 16 + idx * 18, baseY - 62);
+    }
+  });
 }
 
-// Desenha cada placa de ingrediente caindo
+// Desenha as placas caindo
 function desenharItens() {
   const escuro = document.documentElement.getAttribute("data-theme") === "dark";
 
   itensCaindo.forEach((item) => {
-    // Cartão do item
     ctx.fillStyle = escuro ? "#38322e" : "#ffffff";
     ctx.strokeStyle = "#d96b27";
     ctx.lineWidth = 2.5;
@@ -341,7 +428,6 @@ function desenharItens() {
     ctx.fill();
     ctx.stroke();
 
-    // Emoji + Texto da palavra
     ctx.fillStyle = escuro ? "#f5efe8" : "#26221e";
     ctx.font = "bold 14px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
@@ -350,11 +436,9 @@ function desenharItens() {
   });
 }
 
-// Atualiza movimento do chef e colisões
 function atualizarLogica(agoraMs) {
   const rodada = RODADAS[indiceRodada];
 
-  // Movimento horizontal do chef
   if (teclas.esquerda && !teclas.direita) {
     chef.direcao = -1;
   } else if (teclas.direita && !teclas.esquerda) {
@@ -366,7 +450,6 @@ function atualizarLogica(agoraMs) {
   const velocidadeAtual = chef.velocidadeBase + velocidadeExtraChef;
   chef.x += chef.direcao * velocidadeAtual;
 
-  // Limites laterais da tela
   if (chef.x < 8) chef.x = 8;
   if (chef.x + chef.largura > canvas.width - 8) {
     chef.x = canvas.width - chef.largura - 8;
@@ -376,14 +459,12 @@ function atualizarLogica(agoraMs) {
     passoAnimacaoChef += 1;
   }
 
-  // Gera novos itens no topo
   if (agoraMs - ultimoSpawnMs > rodada.intervaloSpawn) {
     criarItemCaindo();
     ultimoSpawnMs = agoraMs;
   }
 
-  // Atualiza posição dos itens e verifica se caíram na bandeja
-  const bandejaTopo = chef.y + 20;
+  const bandejaTopo = chef.y + 18;
   const bandejaFundo = chef.y + 42;
 
   for (let i = itensCaindo.length - 1; i >= 0; i--) {
@@ -398,22 +479,27 @@ function atualizarLogica(agoraMs) {
     if (colidiuHorizontal && colidiuVertical) {
       itensCaindo.splice(i, 1);
 
-      if (item.correta) {
-        const ganho = rodada.valorPorItem * multiplicadorGanhos;
-        dinheiroTri += ganho;
+      if (item.correta && !itensColetadosPedido.includes(item.texto)) {
+        itensColetadosPedido.push(item.texto);
         acertosTotais += 1;
-        acertosNaRodada += 1;
-        mostrarDicaRapida(`+R$ ${ganho} Tri! ${item.dica}`, "acerto");
+        mostrarDicaRapida(item.motivo, "acerto");
         atualizarPainel();
 
-        // Verifica se completou a meta da rodada
-        if (acertosNaRodada >= rodada.metaItens) {
-          encerrarRodada();
+        // Quando completa todos os itens do pedido do cliente
+        if (itensColetadosPedido.length >= rodada.itensPedido.length) {
+          clienteFeliz = true;
+          desenharCozinhaECliente();
+          desenharChef();
+          const ganho = rodada.valorPedido * multiplicadorGanhos;
+          dinheiroTri += ganho;
+          atualizarPainel();
+          setTimeout(() => encerrarRodada(ganho), 450);
+          jogoRodando = false;
           return;
         }
       } else {
         vidas -= 1;
-        mostrarDicaRapida(item.dica, "erro");
+        mostrarDicaRapida(item.motivo, "erro");
         atualizarPainel();
 
         if (vidas <= 0) {
@@ -424,45 +510,42 @@ function atualizarLogica(agoraMs) {
       continue;
     }
 
-    // Remove item que passou do chão sem ser pego
     if (item.y > canvas.height) {
       itensCaindo.splice(i, 1);
     }
   }
 }
 
-// Loop principal de animação
 function loopJogo(agoraMs) {
   if (!jogoRodando) return;
 
   atualizarLogica(agoraMs);
   if (!jogoRodando) return;
 
-  desenharCozinha();
+  desenharCozinhaECliente();
   desenharItens();
   desenharChef();
 
   animacaoId = requestAnimationFrame(loopJogo);
 }
 
-// Inicia uma rodada
 function iniciarRodada() {
   const rodada = RODADAS[indiceRodada];
-  acertosNaRodada = 0;
+  itensColetadosPedido = [];
   itensCaindo = [];
+  clienteFeliz = false;
   chef.x = canvas.width / 2 - chef.largura / 2;
   chef.direcao = 0;
   ultimoSpawnMs = performance.now();
 
   atualizarPainel();
-  mostrarDicaRapida(`Pegue ${rodada.metaItens} itens certos em português e desvie do inglês!`, "");
+  mostrarDicaRapida(`Atenda ${rodada.nomeCliente}: pegue os itens do pedido em bom português!`, "");
   mostrarTela("jogo");
 
   jogoRodando = true;
   animacaoId = requestAnimationFrame(loopJogo);
 }
 
-// Atualiza os botões da lojinha
 function atualizarLoja() {
   const btnChapa = document.getElementById("btn-upgrade-chapa");
   const btnTenis = document.getElementById("btn-upgrade-tenis");
@@ -486,13 +569,12 @@ function atualizarLoja() {
     vidas >= 3 ? "✅ Vidas Cheias" : "❤️ Lanche Extra (R$ 10 Tri)";
 }
 
-// Pausa entre rodadas para mostrar aprendizado e lojinha
-function encerrarRodada() {
+function encerrarRodada(ganhoRodada) {
   jogoRodando = false;
   cancelAnimationFrame(animacaoId);
 
   const rodada = RODADAS[indiceRodada];
-  document.getElementById("titulo-resultado").textContent = `✅ ${rodada.titulo} Concluído!`;
+  document.getElementById("titulo-resultado").textContent = `😄 ${rodada.nomeCliente} saiu satisfeito! (+R$ ${ganhoRodada} Tri)`;
   document.getElementById("explicacao-resultado").textContent = rodada.resumoRegra;
   document.getElementById("ganho-rodada").textContent = `Saldo atual no caixa: R$ ${dinheiroTri} Trilhões`;
 
@@ -502,7 +584,7 @@ function encerrarRodada() {
   if (indiceRodada < RODADAS.length - 1) {
     areaLoja.style.display = "flex";
     atualizarLoja();
-    btnProximo.textContent = "Próxima Rodada ➡️";
+    btnProximo.textContent = "Atender Próximo Cliente ➡️";
   } else {
     areaLoja.style.display = "none";
     btnProximo.textContent = "Ver Resultado Final 🏆";
@@ -511,7 +593,6 @@ function encerrarRodada() {
   mostrarTela("feedback");
 }
 
-// Tela final e envio de pontuação ao portal
 function finalizarJogo(completouTudo) {
   jogoRodando = false;
   cancelAnimationFrame(animacaoId);
@@ -522,19 +603,19 @@ function finalizarJogo(completouTudo) {
   if (!completouTudo) {
     tituloFinal.textContent = "💔 Fim das Vidas!";
     mensagemFinal.textContent =
-      "Você pegou muitas palavras em inglês ou escritas errado! Tente novamente desviando dos estrangeirismos.";
+      "Os clientes reclamaram dos erros no pedido ou das palavras em inglês! Tente novamente com atenção.";
   } else if (dinheiroTri >= 100) {
     tituloFinal.textContent = "🏆 Meta Batida! Lanchonete de 100 Trilhões!";
     mensagemFinal.textContent =
-      "Incrível! Você correu pela cozinha, escolheu o português correto e bateu a meta dos R$ 100 Trilhões!";
+      "Incrível! Você atendeu todos os clientes em excelente português e ultrapassou os R$ 100 Trilhões!";
   } else {
     tituloFinal.textContent = "🍔 Expediente Encerrado!";
     mensagemFinal.textContent =
-      "Você completou todas as rodadas! Na próxima vez, compre os bônus da lojinha para passar dos R$ 100 Trilhões.";
+      "Você atendeu todos os clientes! Use os multiplicadores da lojinha na próxima partida para passar dos R$ 100 Trilhões.";
   }
 
   document.getElementById("final-dinheiro").textContent = `R$ ${dinheiroTri} Trilhões`;
-  document.getElementById("final-acertos").textContent = `${acertosTotais} itens certos`;
+  document.getElementById("final-acertos").textContent = `${acertosTotais} itens entregues`;
 
   mostrarTela("fim");
 
@@ -551,7 +632,7 @@ function finalizarJogo(completouTudo) {
   );
 }
 
-// Controles de teclado (Setas ou A/D)
+// Controles de teclado
 window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") teclas.esquerda = true;
   if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") teclas.direita = true;
@@ -562,10 +643,7 @@ window.addEventListener("keyup", (e) => {
   if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") teclas.direita = false;
 });
 
-// Controles de toque/mouse nos botões Esquerda e Direita
-const btnEsquerda = document.getElementById("btn-esquerda");
-const btnDireita = document.getElementById("btn-direita");
-
+// Controles de toque/mouse
 function configurarBotaoDirecao(botao, lado) {
   const ativar = (e) => {
     e.preventDefault();
@@ -582,10 +660,10 @@ function configurarBotaoDirecao(botao, lado) {
   botao.addEventListener("pointercancel", desativar);
 }
 
-configurarBotaoDirecao(btnEsquerda, "esquerda");
-configurarBotaoDirecao(btnDireita, "direita");
+configurarBotaoDirecao(document.getElementById("btn-esquerda"), "esquerda");
+configurarBotaoDirecao(document.getElementById("btn-direita"), "direita");
 
-// Eventos dos botões de navegação e loja
+// Eventos dos botões
 document.getElementById("btn-comecar").addEventListener("click", () => {
   indiceRodada = 0;
   dinheiroTri = 0;
@@ -649,7 +727,6 @@ document.getElementById("btn-reiniciar").addEventListener("click", () => {
   mostrarTela("inicio");
 });
 
-// Tema claro/escuro
 document.getElementById("btn-tema").addEventListener("click", () => {
   const atual = document.documentElement.getAttribute("data-theme");
   const novoTema = atual === "dark" ? "light" : "dark";
@@ -657,7 +734,6 @@ document.getElementById("btn-tema").addEventListener("click", () => {
   avisarTamanhoTela();
 });
 
-// Tela cheia
 document.getElementById("btn-tela-cheia").addEventListener("click", () => {
   if (!document.fullscreenElement) {
     document.documentElement.requestFullscreen().catch(() => {});
@@ -666,7 +742,6 @@ document.getElementById("btn-tela-cheia").addEventListener("click", () => {
   }
 });
 
-// Contrato com o portal
 window.addEventListener("message", (evento) => {
   const dados = evento.data;
   if (!dados || typeof dados !== "object") return;
