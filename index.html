@@ -12,7 +12,7 @@
     <header class="topo">
       <div class="titulo-grupo">
         <h1>🍔 Lanche &amp; Língua</h1>
-        <p class="subtitulo">Mexa o chef, pegue as palavras em bom português e junte 100 Trilhões!</p>
+        <p class="subtitulo">Frite no ponto certo, monte o lanche, sirva em bom português e junte 100 Trilhões!</p>
       </div>
       <div class="controles-topo">
         <button type="button" id="btn-tema" class="btn-icone" aria-label="Alternar tema claro ou escuro">
@@ -25,97 +25,121 @@
     </header>
 
     <!-- Painel de status -->
-    <section class="painel-status" aria-label="Progresso do jogo">
+    <section class="painel-status" aria-label="Progresso da lanchonete">
       <div class="status-card">
-        <span class="status-label">Rodada</span>
-        <strong id="texto-rodada">1 / 8</strong>
+        <span class="status-label">Cliente</span>
+        <strong id="texto-rodada">1 / 6</strong>
       </div>
       <div class="status-card destaque">
         <span class="status-label">Caixa (Meta: 100 Tri)</span>
         <strong id="texto-dinheiro">R$ 0 Tri</strong>
       </div>
       <div class="status-card">
-        <span class="status-label">Vidas &amp; Bônus</span>
+        <span class="status-label">Reputação &amp; Bônus</span>
         <strong id="texto-vidas">❤️❤️❤️ • 1x</strong>
       </div>
     </section>
 
     <!-- Tela Inicial -->
     <section id="tela-inicio" class="cartao tela ativa">
-      <h2>Cozinha Maluca do 8º B! 👨‍🍳</h2>
+      <h2>Bem-vindo à Cozinha do 8º B! 👨‍🍳</h2>
       <p>
-        Os ingredientes e as placas do cardápio estão caindo do teto! Controle o chef para pegar apenas o que está em <strong>bom português</strong>:
+        Assuma o balcão da lanchonete! Você vai preparar cada pedido na mão e atender os clientes em <strong>bom português</strong>:
       </p>
       <ul class="lista-regras">
-        <li>⬅️ ➡️ <strong>No computador:</strong> use as setas do teclado (ou teclas A e D) para correr.</li>
-        <li>📱 <strong>No celular:</strong> segure os botões <strong>Esquerda</strong> e <strong>Direita</strong> abaixo da cozinha.</li>
-        <li>✅ <strong>Pegue na bandeja:</strong> palavras certas em português (ex: <em>Hambúrguer</em>, <em>Batata Frita</em>, <em>Suco</em>).</li>
-        <li>❌ <strong>Desvie:</strong> de palavras em inglês ou escritas errado (ex: <em>Burger</em>, <em>Fries</em>, <em>Juice</em>).</li>
+        <li>🔥 <strong>1. Chapa:</strong> Clique na carne ou frango para fritar. Quando a barra ficar <strong>verde (No Ponto)</strong>, clique nela para pôr no lanche antes que queime!</li>
+        <li>🍞 <strong>2. Bancada:</strong> Clique no pão, queijo, salada e na bebida para montar o pedido na bandeja.</li>
+        <li>🏷️ <strong>3. Etiqueta em Português:</strong> Escolha a placa escrita corretamente em português (sem inglês ou erros de acento).</li>
+        <li>🛎️ <strong>4. Entregar:</strong> Clique em <strong>Servir Cliente</strong> para receber seus trilhões!</li>
       </ul>
-      <button type="button" id="btn-comecar" class="btn-principal">Entrar na Cozinha 🚀</button>
+      <button type="button" id="btn-comecar" class="btn-principal">Abrir Lanchonete 🚀</button>
     </section>
 
-    <!-- Tela Principal do Jogo (Ação com Canvas) -->
+    <!-- Tela Principal da Cozinha -->
     <section id="tela-jogo" class="cartao tela">
-      <div class="barra-objetivo">
-        <span id="texto-pedido-atual">Pedido: Pegue 3 itens certos em português!</span>
-        <strong id="texto-progresso-rodada">0 / 3</strong>
-      </div>
-
-      <!-- Faixa de dica rápida em tempo real -->
-      <div id="faixa-dica" class="faixa-dica" aria-live="polite">
-        Mova o chef e pegue os ingredientes certos na bandeja!
-      </div>
-
-      <!-- Palco animado onde o chef corre e os itens caem -->
+      <!-- Cenário animado da lanchonete (Balcão, Cliente, Chapa, Prato e Bebida) -->
       <div class="palco-wrapper">
-        <canvas id="palco-jogo" width="700" height="380" aria-label="Área de jogo da cozinha"></canvas>
+        <canvas id="palco-cozinha" width="720" height="310" aria-label="Cozinha interativa da lanchonete"></canvas>
       </div>
 
-      <!-- Botões de movimento para celular ou mouse -->
-      <div class="controles-movimento">
-        <button type="button" id="btn-esquerda" class="btn-mover" aria-label="Mover chef para a esquerda">
-          ⬅️ Esquerda
-        </button>
-        <button type="button" id="btn-direita" class="btn-mover" aria-label="Mover chef para a direita">
-          Direita ➡️
-        </button>
+      <!-- Faixa de aviso em tempo real -->
+      <div id="faixa-aviso" class="faixa-aviso" aria-live="polite">
+        Leia o balão do cliente e comece a preparar o pedido!
+      </div>
+
+      <!-- Botões de ação da Cozinha (Chapa, Ingredientes e Bebidas) -->
+      <div class="painel-cozinha">
+        <div class="grupo-estacao">
+          <span class="titulo-estacao">🔥 Chapa &amp; Pão</span>
+          <div class="botoes-estacao">
+            <button type="button" id="btn-pao" class="btn-cozinha">🍞 Pão</button>
+            <button type="button" id="btn-chapa-carne" class="btn-cozinha">🥩 Fritar Carne</button>
+            <button type="button" id="btn-chapa-frango" class="btn-cozinha">🍗 Fritar Frango</button>
+            <button type="button" id="btn-pegar-chapa" class="btn-cozinha destaque-chapa" disabled>
+              🍳 Tirar da Chapa
+            </button>
+          </div>
+        </div>
+
+        <div class="grupo-estacao">
+          <span class="titulo-estacao">🧀 Extras &amp; Bebidas</span>
+          <div class="botoes-estacao">
+            <button type="button" id="btn-queijo" class="btn-cozinha">🧀 Queijo</button>
+            <button type="button" id="btn-salada" class="btn-cozinha">🥗 Salada</button>
+            <button type="button" id="btn-batata" class="btn-cozinha">🍟 Batata</button>
+            <button type="button" id="btn-agua" class="btn-cozinha">💧 Água</button>
+            <button type="button" id="btn-suco" class="btn-cozinha">🧃 Suco</button>
+            <button type="button" id="btn-refri" class="btn-cozinha">🥤 Refri</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escolha da etiqueta do cardápio em bom português -->
+      <div class="grupo-estacao">
+        <span class="titulo-estacao">🏷️ Escolha a etiqueta do pedido em bom português:</span>
+        <div id="opcoes-etiqueta" class="grade-etiquetas"></div>
+      </div>
+
+      <!-- Ações finais da bandeja -->
+      <div class="acoes-balcao">
+        <button type="button" id="btn-lixo" class="btn-lixo">🗑️ Jogar Fora e Recomeçar</button>
+        <button type="button" id="btn-servir" class="btn-principal">🛎️ Servir Cliente</button>
       </div>
     </section>
 
-    <!-- Tela de Intervalo + Lojinha -->
+    <!-- Tela de Feedback + Lojinha -->
     <section id="tela-feedback" class="cartao tela" aria-live="polite">
       <div id="caixa-resultado" class="resultado-box acerto">
-        <h2 id="titulo-resultado">Rodada Concluída!</h2>
+        <h2 id="titulo-resultado">Pedido Entregue!</h2>
         <p id="explicacao-resultado"></p>
         <p id="ganho-rodada" class="valor-ganho"></p>
       </div>
 
-      <!-- Lojinha de melhorias -->
+      <!-- Lojinha de equipamentos da lanchonete -->
       <div id="area-loja" class="loja-box">
-        <h3>🛒 Lojinha da Cozinha</h3>
-        <p class="loja-dica">Invista seus trilhões para turbinar o chef na próxima rodada!</p>
+        <h3>🛒 Equipamentos da Lanchonete</h3>
+        <p class="loja-dica">Melhore sua cozinha para fritar mais rápido e ganhar mais trilhões!</p>
         <div class="grade-loja">
           <button type="button" id="btn-upgrade-chapa" class="btn-loja">
-            <strong>🔥 Chapa Turbo (R$ 15 Tri)</strong>
-            <span>Dobra o valor de cada ingrediente (2x)!</span>
+            <strong>🔥 Chapa Industrial (R$ 15 Tri)</strong>
+            <span>Frita a carne e o frango 2x mais rápido!</span>
           </button>
-          <button type="button" id="btn-upgrade-tenis" class="btn-loja">
-            <strong>👟 Tênis Veloz (R$ 20 Tri)</strong>
-            <span>Faz o chef correr muito mais rápido!</span>
+          <button type="button" id="btn-upgrade-vip" class="btn-loja">
+            <strong>⭐ Salão VIP (R$ 25 Tri)</strong>
+            <span>Dobra o valor de todos os pedidos (2x)!</span>
           </button>
-          <button type="button" id="btn-upgrade-balcao" class="btn-loja">
-            <strong>⭐ Balcão VIP (R$ 35 Tri)</strong>
-            <span>Triplica seus ganhos (3x)!</span>
+          <button type="button" id="btn-upgrade-gourmet" class="btn-loja">
+            <strong>👑 Chef Estrelado (R$ 45 Tri)</strong>
+            <span>Triplica os ganhos dos pedidos (3x)!</span>
           </button>
           <button type="button" id="btn-upgrade-vida" class="btn-loja">
-            <strong>❤️ Lanche Extra (R$ 10 Tri)</strong>
-            <span>Recupera 1 vida perdida!</span>
+            <strong>❤️ Café Reforçado (R$ 10 Tri)</strong>
+            <span>Recupera 1 coração de reputação!</span>
           </button>
         </div>
       </div>
 
-      <button type="button" id="btn-proximo" class="btn-principal">Próxima Rodada ➡️</button>
+      <button type="button" id="btn-proximo" class="btn-principal">Próximo Cliente ➡️</button>
     </section>
 
     <!-- Tela Final -->
@@ -123,10 +147,10 @@
       <h2 id="titulo-final">Fim do Expediente!</h2>
       <p id="mensagem-final" class="texto-final"></p>
       <div class="resumo-final">
-        <p><strong>Total Acumulado:</strong> <span id="final-dinheiro">R$ 0 Tri</span></p>
-        <p><strong>Itens Certos Pegos:</strong> <span id="final-acertos">0</span></p>
+        <p><strong>Caixa Final:</strong> <span id="final-dinheiro">R$ 0 Tri</span></p>
+        <p><strong>Clientes Satisfeitos:</strong> <span id="final-acertos">0 de 6</span></p>
       </div>
-      <button type="button" id="btn-reiniciar" class="btn-principal">Jogar Novamente 🔄</button>
+      <button type="button" id="btn-reiniciar" class="btn-principal">Abrir Lanchonete Novamente 🔄</button>
     </section>
   </main>
 

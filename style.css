@@ -45,7 +45,6 @@ body {
   line-height: 1.5;
   padding: 12px;
   transition: background-color 0.25s ease, color 0.25s ease;
-  user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,7 +55,7 @@ body {
 }
 
 .container {
-  max-width: 740px;
+  max-width: 760px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -71,7 +70,7 @@ body {
   flex-wrap: wrap;
   gap: 10px;
   background-color: var(--cor-cartao);
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-radius: 14px;
   border: 1px solid var(--cor-borda);
   box-shadow: var(--sombra);
@@ -83,7 +82,7 @@ body {
 }
 
 .subtitulo {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--cor-texto-suave);
 }
 
@@ -92,18 +91,18 @@ body {
   gap: 8px;
 }
 
-/* Botões com pelo menos 44px para toque fácil */
+/* Botões com toque fácil */
 button {
   min-height: 44px;
   min-width: 44px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   cursor: pointer;
   border-radius: 10px;
   border: 2px solid transparent;
-  padding: 10px 16px;
+  padding: 8px 12px;
   font-weight: 600;
-  transition: transform 0.1s ease, background-color 0.2s ease;
+  transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 button:active {
@@ -111,7 +110,7 @@ button:active {
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
   transform: none;
 }
@@ -126,7 +125,7 @@ button:disabled {
   background-color: var(--cor-primaria);
   color: #ffffff;
   width: 100%;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 
 .btn-principal:hover:not(:disabled) {
@@ -156,13 +155,13 @@ button:disabled {
 
 .status-label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--cor-texto-suave);
   text-transform: uppercase;
 }
 
 .status-card strong {
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 /* Cartões */
@@ -170,11 +169,11 @@ button:disabled {
   background-color: var(--cor-cartao);
   border: 1px solid var(--cor-borda);
   border-radius: 16px;
-  padding: 18px;
+  padding: 16px;
   box-shadow: var(--sombra);
   display: none;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .cartao.ativa {
@@ -191,40 +190,7 @@ button:disabled {
   border-radius: 10px;
 }
 
-/* Área do Canvas (Palco do Jogo) */
-.barra-objetivo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--cor-destaque-fundo);
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--cor-borda);
-  font-weight: 600;
-}
-
-.faixa-dica {
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-align: center;
-  background-color: var(--cor-fundo);
-  border: 1px solid var(--cor-borda);
-}
-
-.faixa-dica.acerto {
-  background-color: var(--cor-acerto-fundo);
-  color: var(--cor-acerto);
-  border-color: var(--cor-acerto);
-}
-
-.faixa-dica.erro {
-  background-color: var(--cor-erro-fundo);
-  color: var(--cor-erro);
-  border-color: var(--cor-erro);
-}
-
+/* Palco da Cozinha */
 .palco-wrapper {
   width: 100%;
   border-radius: 12px;
@@ -233,28 +199,106 @@ button:disabled {
   background-color: #fdf6ec;
 }
 
-#palco-jogo {
+#palco-cozinha {
   display: block;
   width: 100%;
   height: auto;
-  touch-action: none;
 }
 
-.controles-movimento {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.faixa-aviso {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
 }
 
-.btn-mover {
-  min-height: 54px;
-  font-size: 1.1rem;
+.faixa-aviso.acerto {
+  background-color: var(--cor-acerto-fundo);
+  color: var(--cor-acerto);
+  border-color: var(--cor-acerto);
+}
+
+.faixa-aviso.erro {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+/* Estações da Cozinha */
+.painel-cozinha {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grupo-estacao {
+  background-color: var(--cor-destaque-fundo);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titulo-estacao {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  text-transform: uppercase;
+}
+
+.botoes-estacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-cozinha {
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  flex: 1 1 auto;
+}
+
+.btn-cozinha.destaque-chapa:not(:disabled) {
   background-color: var(--cor-secundaria);
   color: #ffffff;
+  border-color: var(--cor-secundaria);
 }
 
-.btn-mover:active {
+.grade-etiquetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+}
+
+.btn-etiqueta {
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  text-align: center;
+}
+
+.btn-etiqueta.selecionada {
   background-color: var(--cor-primaria);
+  color: #ffffff;
+  border-color: var(--cor-primaria);
+}
+
+.acoes-balcao {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+
+.btn-lixo {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
 }
 
 /* Feedback e Lojinha */
@@ -291,7 +335,7 @@ button:disabled {
 }
 
 .loja-dica {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--cor-texto-suave);
 }
 
@@ -328,8 +372,8 @@ button:disabled {
   font-size: 1.05rem;
 }
 
-@media (max-width: 520px) {
-  .painel-status, .grade-loja {
+@media (max-width: 540px) {
+  .painel-status, .grade-loja, .acoes-balcao {
     grid-template-columns: 1fr;
   }
 }
