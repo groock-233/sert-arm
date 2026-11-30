@@ -1,4 +1,3 @@
-/* Variáveis de cores para o tema claro (padrão) e tema escuro */
 :root {
   --cor-fundo: #f4efe6;
   --cor-cartao: #ffffff;
@@ -44,11 +43,11 @@ body {
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   line-height: 1.5;
-  padding: 16px;
+  padding: 12px;
   transition: background-color 0.25s ease, color 0.25s ease;
+  user-select: none;
 }
 
-/* Respeita a preferência do sistema por menos animação */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
@@ -57,11 +56,11 @@ body {
 }
 
 .container {
-  max-width: 760px;
+  max-width: 740px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 /* Cabeçalho */
@@ -70,21 +69,21 @@ body {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   background-color: var(--cor-cartao);
-  padding: 16px 20px;
+  padding: 14px 18px;
   border-radius: 14px;
   border: 1px solid var(--cor-borda);
   box-shadow: var(--sombra);
 }
 
 .titulo-grupo h1 {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   color: var(--cor-primaria);
 }
 
 .subtitulo {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--cor-texto-suave);
 }
 
@@ -93,7 +92,7 @@ body {
   gap: 8px;
 }
 
-/* Botões com tamanho mínimo de 44px para toque fácil no celular */
+/* Botões com pelo menos 44px para toque fácil */
 button {
   min-height: 44px;
   min-width: 44px;
@@ -104,15 +103,15 @@ button {
   border: 2px solid transparent;
   padding: 10px 16px;
   font-weight: 600;
-  transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.1s ease, background-color 0.2s ease;
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
@@ -134,13 +133,7 @@ button:disabled {
   background-color: var(--cor-primaria-hover);
 }
 
-.btn-secundario {
-  background-color: transparent;
-  color: var(--cor-texto);
-  border-color: var(--cor-borda);
-}
-
-/* Barra de Status */
+/* Painel de Status */
 .painel-status {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -151,7 +144,7 @@ button:disabled {
   background-color: var(--cor-cartao);
   border: 1px solid var(--cor-borda);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   text-align: center;
   box-shadow: var(--sombra);
 }
@@ -163,26 +156,25 @@ button:disabled {
 
 .status-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--cor-texto-suave);
   text-transform: uppercase;
-  letter-spacing: 0.4px;
 }
 
 .status-card strong {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
-/* Cartões das Telas */
+/* Cartões */
 .cartao {
   background-color: var(--cor-cartao);
   border: 1px solid var(--cor-borda);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px;
   box-shadow: var(--sombra);
   display: none;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .cartao.ativa {
@@ -199,107 +191,75 @@ button:disabled {
   border-radius: 10px;
 }
 
-/* Área do Cliente */
-.cliente-box {
+/* Área do Canvas (Palco do Jogo) */
+.barra-objetivo {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 14px;
   background-color: var(--cor-destaque-fundo);
-  padding: 14px;
-  border-radius: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda);
+  font-weight: 600;
+}
+
+.faixa-dica {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  background-color: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
 }
 
-.avatar-cliente {
-  font-size: 2.6rem;
-  background-color: var(--cor-cartao);
-  border-radius: 50%;
-  width: 62px;
-  height: 62px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 2px solid var(--cor-primaria);
+.faixa-dica.acerto {
+  background-color: var(--cor-acerto-fundo);
+  color: var(--cor-acerto);
+  border-color: var(--cor-acerto);
 }
 
-.etiqueta-idioma {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--cor-primaria);
-  text-transform: uppercase;
-  margin-bottom: 4px;
+.faixa-dica.erro {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
 }
 
-.texto-pedido {
-  font-size: 1.05rem;
-  font-weight: 500;
+.palco-wrapper {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--cor-borda);
+  background-color: #fdf6ec;
 }
 
-/* Opções de Resposta e Ingredientes */
-.etapa-atendimento {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+#palco-jogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
 }
 
-.etapa-atendimento h3 {
-  font-size: 1rem;
-  color: var(--cor-texto);
-}
-
-.grade-opcoes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.btn-opcao {
-  text-align: left;
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
-  border-color: var(--cor-borda);
-  font-weight: 500;
-}
-
-.btn-opcao.selecionado {
-  background-color: var(--cor-destaque-fundo);
-  border-color: var(--cor-primaria);
-  font-weight: 700;
-}
-
-.grade-ingredientes {
+.controles-movimento {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.btn-ingrediente {
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
-  border-color: var(--cor-borda);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.btn-ingrediente.selecionado {
+.btn-mover {
+  min-height: 54px;
+  font-size: 1.1rem;
   background-color: var(--cor-secundaria);
   color: #ffffff;
-  border-color: var(--cor-secundaria);
 }
 
-.acoes-rodada {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 10px;
+.btn-mover:active {
+  background-color: var(--cor-primaria);
 }
 
 /* Feedback e Lojinha */
 .resultado-box {
-  padding: 16px;
+  padding: 14px;
   border-radius: 12px;
   border: 2px solid var(--cor-borda);
 }
@@ -315,9 +275,9 @@ button:disabled {
 }
 
 .valor-ganho {
-  margin-top: 8px;
+  margin-top: 6px;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .loja-box {
@@ -331,21 +291,21 @@ button:disabled {
 }
 
 .loja-dica {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--cor-texto-suave);
 }
 
 .grade-loja {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .btn-loja {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 3px;
   background-color: var(--cor-cartao);
   color: var(--cor-texto);
   border-color: var(--cor-borda);
@@ -353,26 +313,23 @@ button:disabled {
 }
 
 .btn-loja span {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 400;
   color: var(--cor-texto-suave);
 }
 
 .resumo-final {
   background-color: var(--cor-destaque-fundo);
-  padding: 16px;
+  padding: 14px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 @media (max-width: 520px) {
-  .painel-status {
-    grid-template-columns: 1fr;
-  }
-  .grade-loja, .acoes-rodada {
+  .painel-status, .grade-loja {
     grid-template-columns: 1fr;
   }
 }

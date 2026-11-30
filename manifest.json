@@ -5,12 +5,12 @@
   "authorClass": "Grupinho do 8B",
   "discipline": "Língua Portuguesa",
   "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
-  "tags": ["portugues", "estrangeirismos", "lanchonete", "interpretacao", "norma-padrao"],
-  "description": "Atenda clientes na lanchonete entendendo pedidos em português e inglês, respondendo na norma padrão do português e montando os lanches certos para juntar 100 trilhões.",
-  "instructions": "Leia o pedido do cliente, escolha a resposta adequada em português sem estrangeirismos desnecessários, selecione os ingredientes corretos na bandeja e use a lojinha entre as rodadas para multiplicar seus ganhos.",
+  "tags": ["portugues", "estrangeirismos", "ortografia", "lanchonete", "agilidade"],
+  "description": "Controle um chef na cozinha para pegar na bandeja apenas os ingredientes e palavras escritas em bom português, desviando de estrangeirismos e erros até juntar 100 trilhões.",
+  "instructions": "Use as setas do teclado (ou os botões Esquerda e Direita na tela) para mover o chef, pegue as placas em português correto e compre melhorias na lojinha entre as 8 rodadas.",
   "duration": "3 min",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-24"
+  "createdAt": "2026-11-30"
 }

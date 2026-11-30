@@ -8,11 +8,11 @@
 </head>
 <body>
   <main class="container" id="app">
-    <!-- Cabeçalho do jogo com placar e controles -->
+    <!-- Cabeçalho do jogo -->
     <header class="topo">
       <div class="titulo-grupo">
         <h1>🍔 Lanche &amp; Língua</h1>
-        <p class="subtitulo">Atenda bem em bom português e chegue aos 100 Trilhões!</p>
+        <p class="subtitulo">Mexa o chef, pegue as palavras em bom português e junte 100 Trilhões!</p>
       </div>
       <div class="controles-topo">
         <button type="button" id="btn-tema" class="btn-icone" aria-label="Alternar tema claro ou escuro">
@@ -24,91 +24,98 @@
       </div>
     </header>
 
-    <!-- Painel de progresso (Cliente atual e Dinheiro acumulado) -->
-    <section class="painel-status" aria-label="Progresso da lanchonete">
+    <!-- Painel de status -->
+    <section class="painel-status" aria-label="Progresso do jogo">
       <div class="status-card">
-        <span class="status-label">Cliente</span>
-        <strong id="texto-rodada">1 / 10</strong>
+        <span class="status-label">Rodada</span>
+        <strong id="texto-rodada">1 / 8</strong>
       </div>
       <div class="status-card destaque">
         <span class="status-label">Caixa (Meta: 100 Tri)</span>
         <strong id="texto-dinheiro">R$ 0 Tri</strong>
       </div>
       <div class="status-card">
-        <span class="status-label">Bônus Ativo</span>
-        <strong id="texto-bonus">1x Normal</strong>
+        <span class="status-label">Vidas &amp; Bônus</span>
+        <strong id="texto-vidas">❤️❤️❤️ • 1x</strong>
       </div>
     </section>
 
     <!-- Tela Inicial -->
     <section id="tela-inicio" class="cartao tela ativa">
-      <h2>Bem-vindo à Lanchonete do 8º B!</h2>
+      <h2>Cozinha Maluca do 8º B! 👨‍🍳</h2>
       <p>
-        Os clientes vão fazer pedidos misturando <strong>português</strong> e <strong>inglês</strong>.
-        Seu desafio é:
+        Os ingredientes e as placas do cardápio estão caindo do teto! Controle o chef para pegar apenas o que está em <strong>bom português</strong>:
       </p>
       <ul class="lista-regras">
-        <li>1. Ler o pedido do cliente com atenção.</li>
-        <li>2. Escolher a <strong>resposta educada e correta em português</strong> (sem estrangeirismos desnecessários).</li>
-        <li>3. Selecionar os <strong>ingredientes certos</strong> para montar o lanche e a bebida.</li>
-        <li>4. Comprar melhorias na lojinha para alcançar <strong>R$ 100 Trilhões</strong>!</li>
+        <li>⬅️ ➡️ <strong>No computador:</strong> use as setas do teclado (ou teclas A e D) para correr.</li>
+        <li>📱 <strong>No celular:</strong> segure os botões <strong>Esquerda</strong> e <strong>Direita</strong> abaixo da cozinha.</li>
+        <li>✅ <strong>Pegue na bandeja:</strong> palavras certas em português (ex: <em>Hambúrguer</em>, <em>Batata Frita</em>, <em>Suco</em>).</li>
+        <li>❌ <strong>Desvie:</strong> de palavras em inglês ou escritas errado (ex: <em>Burger</em>, <em>Fries</em>, <em>Juice</em>).</li>
       </ul>
-      <button type="button" id="btn-comecar" class="btn-principal">Abrir a Lanchonete 🚀</button>
+      <button type="button" id="btn-comecar" class="btn-principal">Entrar na Cozinha 🚀</button>
     </section>
 
-    <!-- Tela Principal do Jogo (Atendimento) -->
-    <section id="tela-jogo" class="cartao tela" aria-live="polite">
-      <div class="cliente-box">
-        <div class="avatar-cliente" id="avatar-cliente" aria-hidden="true">🧑</div>
-        <div class="balao-fala">
-          <span class="etiqueta-idioma" id="etiqueta-idioma">Pedido do Cliente</span>
-          <p id="fala-cliente" class="texto-pedido">Carregando pedido...</p>
-        </div>
+    <!-- Tela Principal do Jogo (Ação com Canvas) -->
+    <section id="tela-jogo" class="cartao tela">
+      <div class="barra-objetivo">
+        <span id="texto-pedido-atual">Pedido: Pegue 3 itens certos em português!</span>
+        <strong id="texto-progresso-rodada">0 / 3</strong>
       </div>
 
-      <!-- Passo 1: Escolher a resposta em Português -->
-      <div class="etapa-atendimento">
-        <h3>1. Como você responde em bom português?</h3>
-        <div id="opcoes-resposta" class="grade-opcoes"></div>
+      <!-- Faixa de dica rápida em tempo real -->
+      <div id="faixa-dica" class="faixa-dica" aria-live="polite">
+        Mova o chef e pegue os ingredientes certos na bandeja!
       </div>
 
-      <!-- Passo 2: Montar o lanche e a bebida -->
-      <div class="etapa-atendimento">
-        <h3>2. Escolha os itens do pedido (<span id="contador-itens">0 selecionados</span>):</h3>
-        <div id="opcoes-ingredientes" class="grade-ingredientes"></div>
+      <!-- Palco animado onde o chef corre e os itens caem -->
+      <div class="palco-wrapper">
+        <canvas id="palco-jogo" width="700" height="380" aria-label="Área de jogo da cozinha"></canvas>
       </div>
 
-      <div class="acoes-rodada">
-        <button type="button" id="btn-limpar" class="btn-secundario">Limpar Bandeja</button>
-        <button type="button" id="btn-entregar" class="btn-principal">Entregar Pedido ✅</button>
+      <!-- Botões de movimento para celular ou mouse -->
+      <div class="controles-movimento">
+        <button type="button" id="btn-esquerda" class="btn-mover" aria-label="Mover chef para a esquerda">
+          ⬅️ Esquerda
+        </button>
+        <button type="button" id="btn-direita" class="btn-mover" aria-label="Mover chef para a direita">
+          Direita ➡️
+        </button>
       </div>
     </section>
 
-    <!-- Tela de Feedback da Rodada + Lojinha -->
+    <!-- Tela de Intervalo + Lojinha -->
     <section id="tela-feedback" class="cartao tela" aria-live="polite">
-      <div id="caixa-resultado" class="resultado-box">
-        <h2 id="titulo-resultado">Pedido Entregue!</h2>
+      <div id="caixa-resultado" class="resultado-box acerto">
+        <h2 id="titulo-resultado">Rodada Concluída!</h2>
         <p id="explicacao-resultado"></p>
         <p id="ganho-rodada" class="valor-ganho"></p>
       </div>
 
-      <!-- Lojinha de melhorias para ajudar o atendente -->
+      <!-- Lojinha de melhorias -->
       <div id="area-loja" class="loja-box">
-        <h3>🛒 Lojinha de Melhorias da Lanchonete</h3>
-        <p class="loja-dica">Invista seus trilhões para lucrar mais nos próximos clientes!</p>
+        <h3>🛒 Lojinha da Cozinha</h3>
+        <p class="loja-dica">Invista seus trilhões para turbinar o chef na próxima rodada!</p>
         <div class="grade-loja">
           <button type="button" id="btn-upgrade-chapa" class="btn-loja">
             <strong>🔥 Chapa Turbo (R$ 15 Tri)</strong>
-            <span>Multiplica seus ganhos por 2x!</span>
+            <span>Dobra o valor de cada ingrediente (2x)!</span>
+          </button>
+          <button type="button" id="btn-upgrade-tenis" class="btn-loja">
+            <strong>👟 Tênis Veloz (R$ 20 Tri)</strong>
+            <span>Faz o chef correr muito mais rápido!</span>
           </button>
           <button type="button" id="btn-upgrade-balcao" class="btn-loja">
-            <strong>⭐ Balcão VIP (R$ 30 Tri)</strong>
-            <span>Multiplica seus ganhos por 3x!</span>
+            <strong>⭐ Balcão VIP (R$ 35 Tri)</strong>
+            <span>Triplica seus ganhos (3x)!</span>
+          </button>
+          <button type="button" id="btn-upgrade-vida" class="btn-loja">
+            <strong>❤️ Lanche Extra (R$ 10 Tri)</strong>
+            <span>Recupera 1 vida perdida!</span>
           </button>
         </div>
       </div>
 
-      <button type="button" id="btn-proximo" class="btn-principal">Próximo Cliente ➡️</button>
+      <button type="button" id="btn-proximo" class="btn-principal">Próxima Rodada ➡️</button>
     </section>
 
     <!-- Tela Final -->
@@ -117,7 +124,7 @@
       <p id="mensagem-final" class="texto-final"></p>
       <div class="resumo-final">
         <p><strong>Total Acumulado:</strong> <span id="final-dinheiro">R$ 0 Tri</span></p>
-        <p><strong>Pedidos Perfeitos:</strong> <span id="final-acertos">0 de 10</span></p>
+        <p><strong>Itens Certos Pegos:</strong> <span id="final-acertos">0</span></p>
       </div>
       <button type="button" id="btn-reiniciar" class="btn-principal">Jogar Novamente 🔄</button>
     </section>
