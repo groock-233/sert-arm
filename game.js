@@ -309,7 +309,10 @@ function entregarPedido() {
       explicacaoResultado.textContent = `Os itens estavam certos, mas a resposta não seguiu o bom português. Dica: ${cliente.explicacao}`;
     } else {
       const nomesCorretos = cliente.itensCorretos
-        .map((id) => INGREDIENTES_CARDAPIO.find((i) => i.id === id).nome)
+        .map((id) => {
+          const itemEncontrado = INGREDIENTES_CARDAPIO.find((i) => i.id === id);
+          return itemEncontrado ? itemEncontrado.nome : id;
+        })
         .join(", ");
       explicacaoResultado.textContent = `Sua resposta em português foi ótima, mas faltou ou sobrou algo na bandeja! O certo era: ${nomesCorretos}.`;
     }
